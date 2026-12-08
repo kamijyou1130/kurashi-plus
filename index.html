@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>くらしプラス | 暮らしのサポート</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:system-ui,sans-serif;background:#fffaf3;color:#392e25;line-height:1.8}
+header{position:sticky;top:0;z-index:10;background:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #0001}
+.logo{font-size:23px;font-weight:900;color:#e87823}
+small{display:block;font-size:11px;letter-spacing:2px}
+button,.btn{border:0;border-radius:8px;background:#df7020;color:white;padding:14px 22px;font-size:15px;font-weight:bold;text-decoration:none;cursor:pointer;display:inline-block}
+nav{display:none;position:fixed;top:75px;right:0;background:white;padding:25px;z-index:20;box-shadow:0 5px 20px #0002}
+nav.open{display:grid;gap:15px}
+nav a{color:#392e25;text-decoration:none}
+.hero,.scene{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:white;padding:45px 20px}
+.hero{min-height:85svh;background:#526c43}
+.hero video,.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.photo{background-size:cover;background-position:center}
+.hero:after,.scene:after{content:"";position:absolute;inset:0;background:#0007;z-index:-1}
+h1{font-size:clamp(32px,7vw,65px);line-height:1.4}
+h2{font-size:30px;margin:8px 0 25px}
+.scene{min-height:420px;background:#61714f}
+.scene .photo{opacity:0;transform:scale(1.12);transition:opacity 1.2s,transform 1.8s}
+.scene.visible .photo{opacity:1;transform:scale(1)}
+section{padding:65px 6%}
+.center{text-align:center}
+.en{color:#d96d20;letter-spacing:4px;font-size:12px;font-weight:bold}
+.scene .en{color:#ffdbb5}
+.reveal{transition:opacity .9s,transform .9s}
+.js .reveal{opacity:0;transform:translateY(25px)}
+.js .reveal.visible{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:1000px;margin:auto}
+.card{background:white;border-radius:15px;padding:24px;box-shadow:0 4px 20px #0001}
+.soft{background:#fff0dc}
+table{width:100%;max-width:800px;margin:auto;border-collapse:collapse;background:white}
+td,th{padding:18px;border-bottom:1px solid #ead8c3;text-align:left}
+input,select,textarea{width:100%;padding:14px;border:1px solid #d8c9b9;border-radius:8px;font:inherit;background:white;margin-bottom:18px}
+form{max-width:650px;margin:auto}
+label{font-weight:bold}
+footer{background:#403126;color:white;text-align:center;padding:35px 20px 100px}
+.fixed{position:fixed;bottom:0;left:0;right:0;background:white;padding:10px 5%;z-index:30;box-shadow:0 -3px 15px #0001}
+.fixed a{display:block;text-align:center}
+.compare{position:relative;max-width:700px;height:280px;margin:auto;overflow:hidden;border-radius:12px;background:#98b76e}
+.compare svg{position:absolute;width:100%;height:100%}
+.before{clip-path:inset(0 50% 0 0)}
+.range{max-width:700px;margin:15px auto;display:block;accent-color:#e87823}
+.note{font-size:12px;color:#806c59}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.js .reveal,.scene .photo{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">☀ くらしプラス<small>KURASHI PLUS</small></div>
+<button id="menu" aria-label="メニュー" aria-expanded="false">☰</button>
+</header>
+<nav id="nav">
+<a href="#service">サービス紹介</a>
+<a href="#price">料金表</a>
+<a href="#works">施工実績</a>
+<a href="#area">対応エリア</a>
+<a href="#company">会社概要</a>
+<a href="#contact">お問い合わせ</a>
+</nav>
+
+<div class="hero">
+<div class="photo" style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80')"></div>
+<video id="heroVideo" autoplay muted loop playsinline hidden></video>
+<small>地域密着の暮らしサポート</small>
+<h1>暮らしの困ったを、<br>笑顔に変える。</h1>
+<p>あなたの暮らしに、ちょっとしたプラスを。</p>
+<a class="btn" href="#contact">お問い合わせ・お見積もり</a>
+<p>SCROLL DOWN<br>↓</p>
+</div>
+
+<section id="service" class="center reveal">
+<div class="en">SERVICE</div>
+<h2>サービス紹介</h2>
+<p>身近な暮らしのお困りごとをお手伝いします。</p>
+</section>
+
+<div class="scene">
+<div class="photo" style="background-image:url('https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1400&q=80')"></div>
+<div class="reveal">
+<div class="en">01 — GARDEN</div>
+<h2>草刈り・除草</h2>
+<p>お庭や空き地の伸びすぎた草を<br>すっきりとした空間へ。</p>
+</div>
+</div>
+
+<div class="scene">
+<div class="photo" style="background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=80')"></div>
+<div class="reveal">
+<div class="en">02 — CLEANING</div>
+<h2>エアコン洗浄</h2>
+<p>毎日の暮らしをもっと快適に。</p>
+<p>今後のサービス候補</p>
+</div>
+</div>
+
+<section id="price" class="soft center">
+<div class="reveal">
+<div class="en">PRICE</div>
+<h2>料金のご案内</h2>
+<table>
+<tr><th>作業内容</th><th>料金</th></tr>
+<tr><td>草刈り・除草</td><td>個別見積もり</td></tr>
+<tr><td>刈草の回収</td><td>要相談</td></tr>
+<tr><td>その他の作業</td><td>要相談</td></tr>
+</table>
+<p class="note">正式な料金は準備中です。</p>
+<a class="btn" href="#contact">料金について相談する</a>
+</div>
+</section>
+
+<section id="works" class="center reveal">
+<div class="en">WORKS</div>
+<h2>施工実績</h2>
+<p>スライダーを動かして作業前後を比較</p>
+<div class="compare">
+<svg viewBox="0 0 400 200" preserveAspectRatio="none">
+<rect width="400" height="200" fill="#dcebd3"/>
+<rect y="90" width="400" height="110" fill="#8eb26b"/>
+<path d="M0 120H400M0 150H400M0 180H400" stroke="#a9c88c" stroke-width="12"/>
+<text x="320" y="30" fill="#32452b" font-size="18">AFTER</text>
+</svg>
+<svg id="before" class="before" viewBox="0 0 400 200" preserveAspectRatio="none">
+<rect width="400" height="200" fill="#dcebd3"/>
+<rect y="90" width="400" height="110" fill="#8eb26b"/>
+<g id="grass"></g>
+<text x="15" y="30" fill="#32452b" font-size="18">BEFORE</text>
+</svg>
+</div>
+<input class="range" id="range" type="range" min="0" max="100" value="50" aria-label="作業前後の比較">
+<p class="note">イラストによる比較見本です。実際の施工写真は準備中です。</p>
+</section>
+
+<section id="area" class="soft center reveal">
+<div class="en">AREA</div>
+<h2>対応エリア</h2>
+<div class="grid">
+<div class="card">阿南市</div>
+<div class="card">小松島市</div>
+<div class="card">徳島市</div>
+</div>
+<p>その他の地域もご相談ください。</p>
+<p class="note">対応エリアは仮設定です。</p>
+</section>
+
+<section id="company" class="center reveal">
+<div class="en">ABOUT US</div>
+<h2>会社概要</h2>
+<p>地域に寄り添い、暮らしを支える。</p>
+<table>
+<tr><th>屋号</th><td>くらしプラス（仮）</td></tr>
+<tr><th>代表者</th><td>準備中</td></tr>
+<tr><th>所在地</th><td>準備中</td></tr>
+<tr><th>事業内容</th><td>草刈り・暮らしのサポート</td></tr>
+<tr><th>営業時間</th><td>準備中</td></tr>
+</table>
+</section>
+
+<section id="contact" class="soft">
+<div class="center reveal">
+<div class="en">CONTACT</div>
+<h2>お問い合わせ</h2>
+<p>お気軽にご相談ください。</p>
+</div>
+<form id="form">
+<label for="name">お名前</label>
+<input id="name" required placeholder="山田 太郎">
+<label for="email">メールアドレス</label>
+<input id="email" type="email" required placeholder="example@example.com">
+<label for="serviceType">ご相談内容</label>
+<select id="serviceType">
+<option>草刈り・除草</option>
+<option>その他のお困りごと</option>
+</select>
+<label for="message">詳しいご相談内容</label>
+<textarea id="message" rows="5" required></textarea>
+<button type="submit">入力内容を確認する</button>
+<p id="result" role="status"></p>
+<p class="note">練習用サイトです。入力内容は外部へ送信されません。個人情報は入力しないでください。</p>
+</form>
+</section>
+
+<footer>
+<strong>くらしプラス</strong>
+<p>KURASHI PLUS</p>
+<small>練習用・仮の企業サイト</small>
+<p>© KURASHI PLUS</p>
+</footer>
+<div class="fixed">
+<a class="btn" href="#contact">お問い合わせ・お見積もり</a>
+</div>
+
+<script>
+const menu=document.getElementById('menu');
+const nav=document.getElementById('nav');
+menu.onclick=()=>{
+const open=nav.classList.toggle('open');
+menu.setAttribute('aria-expanded',open);
+};
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>{
+nav.classList.remove('open');
+menu.setAttribute('aria-expanded','false');
+});
+if('IntersectionObserver' in window){
+document.body.classList.add('js');
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+e.target.classList.add('visible');
+observer.unobserve(e.target);
+}
+});
+},{threshold:0.12});
+document.querySelectorAll('.reveal,.scene').forEach(e=>observer.observe(e));
+}else{
+document.querySelectorAll('.scene').forEach(e=>e.classList.add('visible'));
+}
+const grass=document.getElementById('grass');
+for(let i=0;i<55;i++){
+const x=i*8;
+const y=55+(i*17)%85;
+const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+p.setAttribute('d',`M${x} 200 Q${x-20} 140 ${x+5} ${y}`);
+p.setAttribute('stroke',i%2?'#527a38':'#739947');
+p.setAttribute('stroke-width','5');
+p.setAttribute('fill','none');
+grass.appendChild(p);
+}
+document.getElementById('range').oninput=e=>{
+document.getElementById('before').style.clipPath=`inset(0 ${100-e.target.value}% 0 0)`;
+};
+document.getElementById('form').onsubmit=e=>{
+e.preventDefault();
+document.getElementById('result').textContent='入力を確認しました。試作品のため送信はしていません。';
+};
+// 動画素材が用意できたら下の空欄にファイル名を設定
+const videoFile='';
+if(videoFile&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const video=document.getElementById('heroVideo');
+video.src=videoFile;
+video.addEventListener('playing',()=>video.hidden=false);
+video.play().catch(()=>{video.hidden=true});
+}
+</script>
+</body>
+</html>
